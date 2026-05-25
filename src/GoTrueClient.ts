@@ -2520,7 +2520,9 @@ export default class GoTrueClient {
           if (!userError && data?.user) {
             currentSession.user = data.user
             await this._saveSession(currentSession)
-            await this._notifyAllSubscribers('SIGNED_IN', currentSession)
+            setTimeout(async () => {
+              await this._notifyAllSubscribers('SIGNED_IN', currentSession)
+            }, 0)
           } else {
             this._debug(debugName, 'could not get user data, skipping SIGNED_IN notification')
           }
@@ -2536,7 +2538,9 @@ export default class GoTrueClient {
         // no need to persist currentSession again, as we just loaded it from
         // local storage; persisting it again may overwrite a value saved by
         // another client with access to the same local storage
-        await this._notifyAllSubscribers('SIGNED_IN', currentSession)
+        setTimeout(async () => {
+          await this._notifyAllSubscribers('SIGNED_IN', currentSession)
+        }, 0)
       }
     } catch (err) {
       this._debug(debugName, 'error', err)
@@ -2570,7 +2574,9 @@ export default class GoTrueClient {
       if (!data.session) throw new AuthSessionMissingError()
 
       await this._saveSession(data.session)
-      await this._notifyAllSubscribers('TOKEN_REFRESHED', data.session)
+      setTimeout(async () => {
+        await this._notifyAllSubscribers('TOKEN_REFRESHED', data.session)
+      }, 0)
 
       const result = { data: data.session, error: null }
 
